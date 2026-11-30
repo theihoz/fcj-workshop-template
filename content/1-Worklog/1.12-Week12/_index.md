@@ -6,78 +6,95 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
+{{% notice info %}}
+Week 12 has not started yet. This page records the plan for the week: the objectives, the sessions intended, the configurations to be made, and the outcomes expected. It will be rewritten as a record of work once the week is complete.
+{{% /notice %}}
+
 ### Week 12 Objectives
 
-Studied fleet operation with AWS Systems Manager: inventory and patching across instances, running commands without SSH, and shell access through Session Manager. The week replaced per-instance key-based access with a managed, logged, and permission-controlled path.
+Close the Operations section with the two capabilities that make a system maintainable: fleet operation with AWS Systems Manager, and infrastructure as code with AWS CloudFormation. The first replaces per-instance key-based access with a managed, logged, permission-controlled path; the second replaces console clicking with a template that can be reviewed, versioned, and destroyed in one action.
 
-### Weekly Tasks
+* Bring instances under Systems Manager management and operate them without SSH.
+* Patch a fleet and store configuration values, including a secret, in Parameter Store.
+* Open a shell through Session Manager with no inbound port and no key pair.
+* Write CloudFormation templates and update stacks safely through change sets.
 
-| Session | Task | Start Date | Completion Date | Primary Material |
+### Learning and Practice Plan
+
+| Session | Task | Planned Start Date | Planned Completion Date | Primary Material |
 | --- | --- | --- | --- | --- |
-| 1 | Brought instances under management: <br>&emsp; + Read what the SSM Agent requires to register <br>&emsp; + Attached the managed instance role to the instances <br>&emsp; + Confirmed the instances appeared as managed nodes <br>&emsp; + Diagnosed one instance that failed to register | 07/12/2026 | 07/12/2026 | [Service Management and Task Automation with Systems Manager](https://000031.awsfcaj.com/) |
-| 2 | Ran commands and collected inventory: <br>&emsp; + Ran a shell command across a tag-selected target group with Run Command <br>&emsp; + Read per-instance output and the command history <br>&emsp; + Enabled Inventory and read installed applications and configuration <br>&emsp; + Stored command output to S3 and to CloudWatch Logs | 08/12/2026 | 08/12/2026 | [Service Management and Task Automation with Systems Manager](https://000031.awsfcaj.com/) |
-| 3 | Patched and stored configuration: <br>&emsp; + Read patch baselines and the approval rules in them <br>&emsp; + Ran Patch Manager in scan mode, then in install mode <br>&emsp; + Read the compliance report after patching <br>&emsp; + Stored configuration values in Parameter Store, including a SecureString | 09/12/2026 | 09/12/2026 | [Service Management and Task Automation with Systems Manager](https://000031.awsfcaj.com/) |
-| 4 | Used Session Manager: <br>&emsp; + Opened a shell session with no inbound port and no key pair <br>&emsp; + Removed SSH from the security group and confirmed access still worked <br>&emsp; + Enabled session logging to CloudWatch Logs <br>&emsp; + Wrote an IAM policy restricting sessions by instance tag | 10/12/2026 | 10/12/2026 | [Working with Systems Manager Session Manager](https://000058.awsfcaj.com/) |
-| 5 | Reviewed and cleaned up: <br>&emsp; + Compared Session Manager against key-based SSH on access, audit, and cost <br>&emsp; + Documented the managed instance role as a reusable baseline <br>&emsp; + Deleted test instances, parameters, and associations <br>&emsp; + Set retention on the session and command log groups | 11/12/2026 | 11/12/2026 | [Optimizing the System](https://cloudjourney.awsfcaj.com/3-optimize/) |
+| 1 | Bring instances under management: <br>&emsp; + Read what the SSM Agent requires to register <br>&emsp; + Attach the managed instance role to the instances <br>&emsp; + Confirm the instances appear as managed nodes <br>&emsp; + Run a shell command across a tag-selected target group with Run Command | 07/12/2026 | 07/12/2026 | [Service Management and Task Automation with Systems Manager](https://000031.awsfcaj.com/) |
+| 2 | Patch, store configuration, and open sessions: <br>&emsp; + Read patch baselines and run Patch Manager in scan then install mode <br>&emsp; + Store configuration values in Parameter Store, including a SecureString <br>&emsp; + Open a shell with Session Manager and remove SSH from the security group <br>&emsp; + Enable session logging and restrict sessions by instance tag | 08/12/2026 | 08/12/2026 | [Working with Systems Manager Session Manager](https://000058.awsfcaj.com/) |
+| 3 | Learn CloudFormation template structure: <br>&emsp; + Read the Resources, Parameters, Outputs, and Mappings sections <br>&emsp; + Write a first template creating a VPC and a subnet <br>&emsp; + Create the stack and read the event list in order <br>&emsp; + Delete the stack and watch resources removed in reverse | 09/12/2026 | 09/12/2026 | [Infrastructure as Code with AWS CloudFormation](https://000037.awsfcaj.com/) |
+| 4 | Parameterise and update safely: <br>&emsp; + Add parameters with types, defaults, and allowed values <br>&emsp; + Use Ref and GetAtt to link resources, and Outputs to export identifiers <br>&emsp; + Create a change set and read the planned actions before applying <br>&emsp; + Cause a failed update, observe rollback, and read DeletionPolicy | 10/12/2026 | 10/12/2026 | [Infrastructure as Code with AWS CloudFormation](https://000037.awsfcaj.com/) |
+| 5 | Review and clean up: <br>&emsp; + Compare Session Manager against key-based SSH on access, audit, and cost <br>&emsp; + Document the managed instance role as a reusable baseline <br>&emsp; + Delete test instances, parameters, associations, and stacks <br>&emsp; + Set retention on the session and command log groups | 11/12/2026 | 11/12/2026 | [Optimizing the System](https://cloudjourney.awsfcaj.com/3-optimize/) |
 
-### Configurations Performed
+### Planned Configurations
 
 | Service | Key Settings | Region | Cost Note |
 | --- | --- | --- | --- |
-| Amazon EC2 | Three t3.micro instances, one in a private subnet with no inbound rules | ap-southeast-1 | Instance hours; terminated at week end |
-| AWS IAM | Managed instance role based on the SSM managed policy; a session policy conditioned on instance tag | Global | No charge |
-| Systems Manager | Managed nodes registered; Run Command, Inventory, Patch Manager scan and install | ap-southeast-1 | These capabilities are free at standard tier |
-| Parameter Store | Plain string and SecureString parameters under a path prefix | ap-southeast-1 | Standard parameters are free; SecureString uses a KMS key |
-| Session Manager | Session logging to CloudWatch Logs; SSH removed from the security group | ap-southeast-1 | No charge for sessions; log storage is billed |
+| Amazon EC2 | Two t3.micro instances as managed nodes, one Linux and one Windows | ap-southeast-1 | Instance hours only; terminated at the end of the week |
+| AWS IAM | Managed instance role with the SSM core policy, plus a policy restricting sessions by tag | Global | No charge |
+| AWS Systems Manager | Managed nodes, one Run Command document, Inventory enabled, one patch baseline run in scan then install mode | ap-southeast-1 | Standard-tier node management is free; advanced parameters are billed |
+| Parameter Store | Standard parameters for configuration plus one SecureString encrypted with the AWS managed key | ap-southeast-1 | Standard parameters are free; the KMS request volume is negligible |
+| Session Manager | Sessions with no inbound port; session logging to CloudWatch Logs | ap-southeast-1 | No charge for the service; log storage is billed |
+| AWS CloudFormation | One VPC and subnet template, then one parameterised template with Outputs and a change set | ap-southeast-1 | No charge for stacks; the resources they create are billed |
 
-### Learning and Practical Outcomes
+### Expected Knowledge and Practical Skills
 
-#### Bringing an Instance Under Management
+#### Bringing a Fleet Under Management
 
-Learned the three conditions for an instance to become a managed node: the SSM Agent running, an instance role granting the Systems Manager permissions, and a network path to the Systems Manager endpoints, whether through an internet route or through VPC endpoints. Can explain why an instance in a private subnet with no NAT and no VPC endpoints never registers even with the role attached.
+Learn the three conditions an instance must meet to register as a managed node: the SSM Agent running, an instance profile granting the SSM core permissions, and a network path to the Systems Manager endpoints, whether through the internet or through VPC endpoints. Expect to diagnose at least one instance that fails to register, and to check those three in that order.
 
-Diagnosed a non-registering instance by checking those three conditions in order, which proved faster than inspecting the agent logs first.
+Run a command across a tag-selected group rather than per instance, and read the per-instance output and command history. The point to record is that the target is chosen by attribute, so a correct tagging convention — the one established in week 7 — is what makes fleet operation possible at all.
 
-#### Run Command and Inventory
+#### Patching and Configuration Storage
 
-Ran a command across a target group selected by tag rather than by instance identifier, and can explain why tag-based targeting is the point: the command applies to whatever currently carries the tag, so a replaced instance is covered without editing the command.
+Read how a patch baseline encodes approval rules, so that patching is a policy applied on a schedule rather than a manual decision per server. Run Patch Manager in scan mode first to see what would change, then in install mode, and read the compliance report afterwards.
 
-Read per-instance output and learned that output is truncated in the console, which is why sending it to S3 or CloudWatch Logs is required for anything longer than a short result. Enabled Inventory and read the collected applications and configuration, understanding it as a periodic snapshot rather than a live query.
+Store configuration in Parameter Store and compare a plain String against a SecureString, which is encrypted with a KMS key and therefore also requires decrypt permission to read. This is the correct home for the kind of value that was put in a Lambda environment variable in week 11.
 
-#### Patch Manager and Parameter Store
+#### Session Manager Against Key-based SSH
 
-Learned that a patch baseline defines which patches are approved, by classification and severity, and with an optional delay after release. Ran a scan to see compliance without changing anything, then an install, and can explain why scanning first is the safer order.
+Open a shell with no inbound port open and no key pair on the instance, then remove the SSH rule from the security group and confirm access still works. Be able to state the three differences that matter: no inbound port is exposed, access is granted by IAM policy rather than by possession of a key, and every session can be logged.
 
-Stored configuration in Parameter Store under a path prefix and learned the difference between a plain string and a SecureString, which is encrypted with a KMS key and decrypted only for callers permitted to use that key. Can explain why this is the correct home for the Slack webhook left in a Lambda environment variable in week 11.
+Write a policy restricting sessions by instance tag, and read the same gap noted in week 7: if the caller may also change tags, the tag condition can be circumvented, so the tagging action must be restricted too.
 
-#### Session Manager Compared with SSH
+#### CloudFormation Template Structure
 
-Opened a shell session with no inbound port open and no key pair present, then removed the SSH rule from the security group and confirmed access still worked. Can explain the security change this makes: there is no listening port to attack and no private key to distribute or lose, and access is granted through IAM rather than through possession of a key.
+Read a template as four parts: Resources declaring what exists, Parameters taking the values that differ per deployment, Outputs exporting identifiers other stacks or operators need, and Mappings holding lookup values such as a per-Region AMI. Create a first stack and read the event list, which shows creation order, then delete it and watch removal happen in reverse dependency order.
 
-Enabled session logging and wrote a policy restricting sessions by instance tag, learning that this combination gives what SSH does not by default: every session attributable to an IAM identity and recorded. Noted the trade-off that access now depends on the agent and the Systems Manager endpoint being reachable, so a broken agent removes the access path.
+Use Ref and GetAtt to link resources and learn why that matters more than it first appears: a referenced value lets CloudFormation infer the dependency graph, so explicit DependsOn is needed only where no reference exists.
 
-### Problems Encountered and Resolution
+#### Safe Updates and Rollback
 
-| Symptom | Cause | Resolution |
+Create a change set and read the planned actions before applying, paying attention to any action marked as requiring replacement, since replacement destroys and recreates the resource and anything stored on it. Cause a failed update deliberately and observe the automatic rollback to the previous state.
+
+Read DeletionPolicy and UpdateReplacePolicy and be able to explain which resources warrant Retain: a database or a bucket holding data that should outlive the stack. The expected conclusion of the week is that the template is reviewable in a way console clicking is not, and that the review happens at the change set, not after the fact.
+
+### Risks Anticipated and Checks Prepared
+
+| Risk | Why it is expected | Check planned |
 | --- | --- | --- |
-| An instance never appeared as a managed node | The private subnet had no route to the Systems Manager endpoints | Added VPC endpoints for the Systems Manager services, after which it registered |
-| Run Command reported success but output was cut off | Console output is truncated beyond a size limit | Configured the command to write output to S3 and read it there |
-| A Session Manager session failed to start | The instance role lacked the Systems Manager managed policy | Attached the policy, then started a new session |
-| Patch Manager reported non-compliant after a successful install | The baseline required a reboot that had not happened | Rebooted the instance, after which compliance was reported correctly |
-| Reading a SecureString returned an encrypted value | The caller requested the parameter without decryption | Added the decryption option and granted use of the KMS key |
+| An instance does not appear as a managed node | A missing instance profile, a stopped agent, or no path to the SSM endpoints | Check the three conditions in order rather than recreating the instance |
+| Reading a SecureString fails | The caller has Parameter Store access but no KMS decrypt permission | Read the error text, then add decrypt permission for the key used |
+| Session Manager cannot connect from a private subnet | No internet route and no VPC endpoints for the SSM services | Decide between a NAT path and interface endpoints, and record the cost difference |
+| A stack update replaces a resource unexpectedly | Some property changes require replacement rather than an in-place update | Read the change set before applying and stop if replacement is listed |
+| A stack delete leaves resources behind | A non-empty S3 bucket, or a resource set to Retain | Empty the bucket first, then confirm the stack deletes cleanly |
 
-### Resource Cleanup
+### Planned Cleanup
 
-- [x] Terminated the three managed test instances
-- [x] Deleted the VPC endpoints created for the private subnet
-- [x] Deleted the parameters created under the test path prefix
-- [x] Deleted the Inventory association and the patch association
-- [x] Set retention on the session and command output log groups
-- [x] Kept the managed instance role documented as a baseline for later weeks
+- [ ] Terminate the managed node test instances and confirm their volumes are deleted
+- [ ] Delete the test parameters, keeping the parameter naming convention documented
+- [ ] Delete the Run Command associations and the patch baseline created for the lab
+- [ ] Delete every CloudFormation stack and confirm no resource is orphaned
+- [ ] Store the templates in the repository rather than only in the console
+- [ ] Set retention on the session and command log groups
 
 ### Supplementary Material
 
 * [Systems Manager — Managed Node Requirements](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-prereqs.html): reference for agent, role, and connectivity.
-* [Run Command — Targeting by Tag](https://docs.aws.amazon.com/systems-manager/latest/userguide/send-commands-multiple.html): reference for target groups.
-* [Patch Manager — Patch Baselines](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-patch-baselines.html): reference for approval rules.
-* [Session Manager — Logging](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging.html): reference for session audit records.
+* [Session Manager — Getting Started](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started.html): reference for permissions and session logging.
+* [Parameter Store — Parameter Types](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-about-examples.html): reference for String and SecureString.
+* [CloudFormation — Template Anatomy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html): reference for the template sections.
+* [CloudFormation — Change Sets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html): reference for reviewing an update before applying it.

@@ -1,75 +1,111 @@
 ---
 title: "Worklog"
-date: 2026-10-12
+date: 2026-09-23
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This page summarizes learning and practice across the six-month internship, from 23/09/2026 to 19/03/2027. Each week covers objectives, tasks performed, the configurations applied, the problems encountered, and the knowledge gained.
+**On this page** you will find the worklog of a 13-week internship at First Cloud Journey — AWS Study Group, running from **23/09/2026 to 18/12/2026**. Each week records the objectives set, the tasks carried out session by session, the configurations applied, the problems encountered, and the knowledge gained.
 
-### Month 1 — AWS Foundations
+The programme follows the chapter order of [First Cloud Journey](https://cloudjourney.awsfcaj.com/): the AWS foundations first, then the core services assembled into one highly available architecture, then migration, and finally automation and infrastructure as code. AWS Documentation is added per topic for configuration and concept reference.
 
-**Week 1:** [FCAJ orientation, AWS service categories, account setup, Console, CLI, and introductory EC2 practice](1.1-week1/)
+Weeks that have already taken place are recorded as completed work. Weeks that have not yet begun are recorded as a plan: objectives, the sessions intended, and the expected outcomes.
 
-**Week 2:** [S3, CloudFront, caching, and the content delivery flow](1.2-week2/)
+## Weekly Overview
 
-**Week 3:** [EC2 storage management, EBS snapshots, AMIs, IAM roles, and ALB load balancing](1.3-week3/)
+### Phase 1 — AWS Foundations (Weeks 1–4)
 
-**Week 4:** [RDS, Lightsail, EC2 Auto Scaling, and CloudWatch](1.4-week4/)
+**Week 1:** [FCAJ orientation, AWS service categories, account, Console, CLI, and introductory EC2](1.1-week1/)
+- Internship rules, learning method, and a way to record practice
+- AWS service categories: compute, storage, networking, database
+- AWS account, Management Console, and AWS CLI configuration
+- Launching an EC2 instance, SSH access, and attaching an EBS volume
 
-### Month 2 — Completing the Core Services
+**Week 2:** [Amazon S3, Amazon CloudFront, caching, and the content delivery flow](1.2-week2/)
+- Buckets, objects, keys, and prefixes
+- CloudFront distributions, origins, and edge locations
+- Cache hit and cache miss, and how cache duration affects updates
+- The user → CloudFront → S3 request path
 
-**Week 5:** [Route 53 hybrid DNS, S3 static website hosting, and AWS Cloud9](1.5-week5/)
+**Week 3:** [EC2 storage, EBS snapshots, AMIs, IAM roles, and ALB load balancing](1.3-week3/)
+- EBS against instance store, mounting a volume, and snapshots
+- IAM users, roles, policies, and least privilege
+- An IAM role attached to EC2 instead of keys on the instance
+- Application Load Balancer listeners, target groups, and health checks
+
+**Week 4:** [Amazon RDS, Amazon Lightsail, EC2 Auto Scaling, and Amazon CloudWatch](1.4-week4/)
+- Managed databases, endpoints, and application connectivity
+- Lightsail plans and blueprints for a simple deployment
+- Launch templates and Auto Scaling capacity limits
+- Metrics, logs, Logs Insights, alarms, and dashboards
+
+### Phase 2 — Core Services and a Complete Architecture (Weeks 5–8)
+
+**Week 5:** [Hybrid DNS with Route 53, S3 static website hosting, and AWS Cloud9](1.5-week5/)
+- Public and private hosted zones, and the A, CNAME, and alias record types
+- Route 53 Resolver inbound and outbound endpoints with forwarding rules
+- Static website hosting, bucket policies, and website against REST endpoints
+- A browser IDE on Cloud9 and its managed temporary credentials
 
 **Week 6:** [AWS Budgets, Cost Explorer, EC2 right-sizing, and AWS Support](1.6-week6/)
+- Cost budgets with alerts on actual and forecast spend
+- Reading cost by service, Region, and usage type
+- Compute Optimizer findings and changing an instance type
+- Support plans, case severity, and Trusted Advisor checks
 
 **Week 7:** [AWS CLI on EC2, tags and Resource Groups, and tag-based IAM access](1.7-week7/)
+- Instance profiles against access keys on the instance
+- Query, filters, and output formats in the CLI
+- A tagging convention, Resource Groups, and cost allocation tags
+- The aws:ResourceTag and aws:RequestTag condition keys
 
-**Week 8:** [Highly available web application across two Availability Zones](1.8-week8/)
+**Week 8:** [A highly available web application across two Availability Zones](1.8-week8/)
+- Public and private subnets in two AZs with a NAT gateway
+- An Auto Scaling Group behind an Application Load Balancer
+- A multi-AZ RDS deployment and its failover behaviour
+- Failure testing, and naming the single points of failure that remain
 
-### Month 3 — Migration and Operations
+### Phase 3 — Migration (Weeks 9–10)
 
-**Week 9:** [Server migration with VM Import/Export](1.9-week9/)
+**Week 9:** [Server migration with AWS VM Import/Export](1.9-week9/)
+- Rehost, replatform, and refactor as migration strategies
+- Staging a disk image in S3 and the vmimport service role
+- Running an import task through to an AMI
+- Validating the migrated server and recording the manual corrections
 
-**Week 10:** [Database migration with AWS DMS and SCT](1.10-week10/)
+**Week 10:** [Database migration with AWS DMS and AWS SCT](1.10-week10/)
+- Schema conversion between engines and the assessment report
+- A replication instance, endpoints, and table mappings
+- Full load followed by change data capture
+- Data validation, the cutover sequence, and its rollback point
 
-**Week 11:** [Lambda automation, EventBridge scheduling, and Step Functions](1.11-week11/)
+### Phase 4 — Automation, Infrastructure as Code, and Closing (Weeks 11–13)
 
-**Week 12:** [Systems Manager fleet operations and Session Manager](1.12-week12/)
+**Week 11:** [Serverless automation with AWS Lambda, EventBridge, and Step Functions](1.11-week11/) — *planned*
+- An execution role and a function that stops servers by tag
+- An EventBridge schedule and a notification to Slack
+- Retry behaviour, a dead-letter target, and an error alarm
+- A Step Functions state machine with Task, Choice, Retry, and Catch
 
-**Week 13:** [Infrastructure as code with AWS CloudFormation](1.13-week13/)
+**Week 12:** [Fleet operations with Systems Manager and infrastructure as code with CloudFormation](1.12-week12/) — *planned*
+- Managed nodes, Run Command, Inventory, and Patch Manager
+- Shell access with Session Manager and no inbound port
+- Template structure: Resources, Parameters, Outputs, and Mappings
+- Change sets, rollback, DeletionPolicy, and UpdateReplacePolicy
 
-### Month 4 — Security and Identity
+**Week 13:** [Closing the internship: the workshop, a cost and security review, and handover](1.13-week13/) — *planned*
+- Rebuilding the week 8 architecture from a single template
+- Completing the workshop content on private S3 access through VPC endpoints
+- A cost review of the whole period and a security review of what remains
+- Final documentation, self-evaluation, and the handover session
 
-**Week 14:** [AWS Organizations, IAM Identity Center, and service control policies](1.14-week14/)
+## Closing Deliverables
 
-**Week 15:** [Permission boundaries, PassRole, and role trust conditions](1.15-week15/)
+By the end of week 13 the internship produces:
 
-**Week 16:** [Security posture measurement with AWS Security Hub](1.16-week16/)
-
-**Week 17:** [Application protection with AWS WAF and encryption with AWS KMS](1.17-week17/)
-
-### Month 5 — Reliability and Performance
-
-**Week 18:** [Backup plans and restore testing with AWS Backup](1.18-week18/)
-
-**Week 19:** [VPC peering and centralised connectivity with Transit Gateway](1.19-week19/)
-
-**Week 20:** [Containers with Docker, Amazon ECR, and Amazon ECS](1.20-week20/)
-
-**Week 21:** [Continuous delivery with CodePipeline, CodeBuild, and CodeDeploy](1.21-week21/)
-
-**Week 22:** [File storage with Storage Gateway and Amazon FSx](1.22-week22/)
-
-### Month 6 — Modernization, Data, and AI/ML
-
-**Week 23:** [Lightsail Containers and Amazon EKS](1.23-week23/)
-
-**Week 24:** [Serverless application with Lambda, API Gateway, SAM, Cognito, SQS, and SNS](1.24-week24/)
-
-**Week 25:** [Data lake on S3 with Glue, Athena, and QuickSight](1.25-week25/)
-
-**Week 26:** [Amazon SageMaker, CloudWatch with Grafana, and the six-month review](1.26-week26/)
-
-Primary learning material comes from [First Cloud Journey](https://cloudjourney.awsfcaj.com/), with AWS Documentation added by topic for configuration and concept reference.
+- **Worklog:** 13 weeks of objectives, configurations, problems, and outcomes
+- **Workshop:** a complete guide to reaching Amazon S3 privately from a VPC and from on-premises
+- **Infrastructure as code:** CloudFormation templates for the highly available architecture
+- **Operational notes:** a weekly cleanup routine, a tagging convention, and a cost control baseline
+- **Self-evaluation:** the services practised, the services only read about, and what to study next

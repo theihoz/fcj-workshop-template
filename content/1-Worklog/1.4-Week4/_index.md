@@ -8,51 +8,85 @@ pre: " <b> 1.4. </b> "
 
 ### Week 4 Objectives
 
-Study Amazon RDS, Amazon Lightsail, Amazon EC2 Auto Scaling, and Amazon CloudWatch through First Cloud Journey workshops. Apply the EC2, IAM role, and load balancer work to database connectivity, application scaling, and system monitoring.
+Studied Amazon RDS, Amazon Lightsail, Amazon EC2 Auto Scaling, and Amazon CloudWatch through the First Cloud Journey workshops. The week applied the EC2, IAM role, and load balancer work from week 3 to database connectivity, application scaling, and system monitoring, which are the three pieces still missing before a complete architecture could be built.
 
-### Learning and Practice Plan
+### Weekly Tasks
 
-| Session | Task | Planned Start Date | Planned Completion Date | Primary Material |
+| Session | Task | Start Date | Completion Date | Primary Material |
 | --- | --- | --- | --- | --- |
-| 1 | Study RDS, database engines, DB instances, and endpoints; prepare a DB subnet group, configure EC2 connectivity, create a database, and test backup and restore following the workshop. | 12/10/2026 | 12/10/2026 | [Create a Database with Amazon RDS](https://000005.awsstudygroup.com/) |
-| 2 | Explore Lightsail plans and blueprints; deploy one sample application from the workshop, configure networking, test access, create a snapshot, and read the instance upgrade workflow. | 13/10/2026 | 13/10/2026 | [Optimize Costs with Amazon Lightsail](https://000045.awsstudygroup.com/) |
-| 3 | Create a launch template and Auto Scaling Group; integrate the load balancer and set minimum, desired, and maximum capacity; test manual, scheduled, and dynamic scaling, and read about predictive scaling. | 14/10/2026 | 14/10/2026 | [Application Scaling with EC2 Auto Scaling](https://000006.awsstudygroup.com/) |
-| 4 | View metrics and study log groups and streams; practice Logs Insights, metric filters, alarms, and dashboards; observe data during application and scaling tests. | 15/10/2026 | 15/10/2026 | [System Monitoring with CloudWatch](https://000008.awsstudygroup.com/) |
-| 5 | Summarize configurations, checks, and observations; explain the four services' roles, clean up resources following the guides, and inspect remaining resources. | 16/10/2026 | 16/10/2026 | [Explore AWS Services](https://cloudjourney.awsstudygroup.com/1-explore/) |
+| 1 | Created a managed database: <br>&emsp; + Read database engines, DB instances, endpoints, and ports <br>&emsp; + Prepared a DB subnet group and the security group rules <br>&emsp; + Created a DB instance and connected to it from EC2 <br>&emsp; + Took a snapshot and restored it to a new instance | 12/10/2026 | 12/10/2026 | [Create a Database with Amazon RDS](https://000005.awsfcaj.com/) |
+| 2 | Deployed with Lightsail: <br>&emsp; + Compared plans and blueprints and read what each plan includes <br>&emsp; + Deployed one sample application from a blueprint <br>&emsp; + Configured networking and tested browser access <br>&emsp; + Created a snapshot and read the instance upgrade workflow | 13/10/2026 | 13/10/2026 | [Optimize Costs with Amazon Lightsail](https://000045.awsfcaj.com/) |
+| 3 | Scaled an application automatically: <br>&emsp; + Created a launch template from the week 3 configuration <br>&emsp; + Created an Auto Scaling Group with minimum, desired, and maximum capacity <br>&emsp; + Attached the group to the load balancer target group <br>&emsp; + Tested manual, scheduled, and dynamic scaling | 14/10/2026 | 14/10/2026 | [Application Scaling with EC2 Auto Scaling](https://000006.awsfcaj.com/) |
+| 4 | Monitored the system: <br>&emsp; + Read metrics, then log groups and log streams <br>&emsp; + Queried logs with Logs Insights and built a metric filter <br>&emsp; + Created an alarm on a CPU metric and tested it <br>&emsp; + Built a dashboard combining instance and load balancer metrics | 15/10/2026 | 15/10/2026 | [System Monitoring with CloudWatch](https://000008.awsfcaj.com/) |
+| 5 | Reviewed and cleaned up: <br>&emsp; + Summarized the configurations, checks, and observations of the week <br>&emsp; + Explained the role of each of the four services in one application <br>&emsp; + Deleted resources following the guides <br>&emsp; + Inspected remaining snapshots and volumes | 16/10/2026 | 16/10/2026 | [Explore AWS Services](https://cloudjourney.awsfcaj.com/1-explore/) |
 
-### Expected Knowledge and Practical Skills
+### Configurations Performed
+
+| Service | Key Settings | Region | Cost Note |
+| --- | --- | --- | --- |
+| Amazon RDS | One db.t3.micro instance; DB subnet group across two subnets; security group accepting only the application group | ap-southeast-1 | Instance hours and storage; deleted at the end of the week |
+| Amazon Lightsail | One sample application instance on the smallest plan; one snapshot | ap-southeast-1 | Fixed monthly price billed hourly; the instance and snapshot were deleted |
+| EC2 Auto Scaling | Launch template from the week 3 AMI; minimum 1, desired 2, maximum 4; one scheduled and one target tracking policy | ap-southeast-1 | Instance hours only; kept at t3.micro |
+| Elastic Load Balancing | The week 3 Application Load Balancer reused as the target of the Auto Scaling Group | ap-southeast-1 | Billed hourly; deleted together with the group |
+| Amazon CloudWatch | One metric filter, one CPU alarm, one dashboard, and a Logs Insights query | ap-southeast-1 | Basic metrics are free; the alarm and dashboard are within the free allowance |
+
+### Learning and Practical Outcomes
 
 #### Amazon RDS
 
-Understand managed relational databases and distinguish the database engine, DB instance, endpoint, and connection port. Identify the network settings, security groups, and login details required for an application on EC2 to connect.
+Learned what managed means in practice: the engine, patching, backups, and failover are handled by the service, while the schema, the queries, and the connection details remain the responsibility of the application. Can distinguish the engine, the DB instance class, the endpoint, and the port, and know that an application connects to the endpoint name rather than to an address.
 
-Practice creating a DB instance, obtaining its endpoint, and testing the application connection. Learn to check database status, endpoint, port, and network rules in sequence when a connection fails. Explore backup, snapshots, and restore procedures within the lab.
+Created a DB instance and connected from an EC2 instance. Learned the order to check when a connection fails: the instance status first, then the endpoint and port, then the security group rule, then the credentials — because the error message often cannot distinguish a network block from a wrong password.
+
+Took a snapshot and restored it to a new instance, learning that a restore creates a new instance with a new endpoint rather than overwriting the original. That is the detail which decides how a restore is actually used during an incident.
 
 #### Amazon Lightsail
 
-Understand Lightsail plans and blueprints for deploying servers or applications. Learn to review the resources included in a plan, usage allowances, and potentially billable components before choosing one.
+Lightsail bundles the instance, storage, and a data transfer allowance into one fixed monthly price, which makes it predictable in a way an assembled EC2 deployment is not. Read what each plan includes and which components are billed separately before choosing one.
 
-Practice deploying a sample application, inspecting network settings, and testing browser access. Study snapshots and the workflow for creating a larger instance from a snapshot. Be able to explain when Lightsail's simple deployment approach suits a small website or application.
+Deployed a sample application from a blueprint and reached it in a browser. Learned where the trade-off sits: the simplicity comes from fewer settings being exposed, so a workload that later needs VPC-level control, Auto Scaling, or a load balancer with its own rules outgrows Lightsail and moves back to EC2.
+
+Created a snapshot and read the upgrade workflow, which creates a larger instance from the snapshot rather than resizing in place.
 
 #### Amazon EC2 Auto Scaling
 
-Understand launch templates as stored launch settings and Auto Scaling Groups as capacity management within minimum, desired, and maximum limits. Distinguish request distribution by a load balancer from changing server numbers through Auto Scaling.
+Learned the division of responsibility that week 3 left incomplete: a load balancer distributes requests across the instances that exist, while an Auto Scaling Group changes how many exist. Neither replaces the other, and only the two together keep an application both reachable and sized to its load.
 
-Practice integrating the group with a load balancer, changing desired capacity, and checking that new instances join the target group. Test scheduled and dynamic scaling following the workshop and inspect activity history for capacity changes. Predictive scaling study focuses on the mechanism and metrics introduced in the material.
+Created a launch template and a group spanning two subnets, then attached it to the week 3 target group and confirmed that new instances registered and turned healthy. Tested the three ways capacity changes: setting desired capacity manually, a scheduled action, and a target tracking policy that follows a metric.
+
+Read the activity history after each test and learned that it is the record explaining why capacity changed, which is the first thing to read when an instance count is unexpected. Also learned that a group confined to one subnet cannot replace capacity if that Availability Zone is impaired — the point that week 8 then built on.
 
 #### Amazon CloudWatch
 
-Distinguish metrics for measurements, logs for events, alarms for evaluating alert conditions, and dashboards for a combined view. Learn to select the appropriate time range and resource when reading data.
+Distinguished the four things the service provides: metrics as numeric measurements over time, logs as event text, alarms as an evaluation of a metric against a threshold, and dashboards as a combined view. Learned that a metric is useless without the right time range and statistic selected, so reading begins with those two choices.
 
-Practice log queries with Logs Insights, explore converting log patterns into metrics with metric filters, configure an alarm, and create a dashboard. Compare metrics with scaling activity to explain workload and instance count changes during the lab.
+Queried logs with Logs Insights and built a metric filter, which turns a recurring log pattern into a metric that an alarm can watch. Created an alarm on CPU utilization and watched it move through insufficient data, OK, and in alarm states.
 
-#### Practice Review and Checks
+Compared the CPU metric against the Auto Scaling activity history and could explain the sequence: load rose, the metric crossed the threshold, the policy added capacity, and the metric settled. Being able to read that sequence is the practical outcome of the week.
 
-Record key settings, successful checks, and troubleshooting steps. Clean up after each workshop and inspect remaining components such as snapshots or storage resources. The goal is to perform basic guided configurations and explain the observations.
+### Problems Encountered and Resolution
+
+| Symptom | Cause | Resolution |
+| --- | --- | --- |
+| The application could not connect to the RDS endpoint | The database security group did not allow the application security group on the database port | Added the rule referencing the application group rather than a CIDR |
+| The restored snapshot did not appear in the application | The restore created a new instance with a new endpoint | Pointed the application at the new endpoint and recorded this as expected behaviour |
+| New Auto Scaling instances stayed unhealthy in the target group | The launch template used an AMI without the application installed | Rebuilt the AMI from the configured week 3 instance and updated the template |
+| The target tracking policy did not add capacity under load | The test load was too short for the metric period to register it | Ran a longer load test and watched the metric before expecting a scaling action |
+| The CPU alarm sat in insufficient data | The alarm period was shorter than the metric reporting interval | Set the period to match basic monitoring at five minutes |
+
+### Resource Cleanup
+
+- [x] Deleted the RDS instance and the instance restored from the snapshot
+- [x] Deleted the manual DB snapshot
+- [x] Deleted the Lightsail instance and its snapshot
+- [x] Deleted the Auto Scaling Group, then the launch template
+- [x] Deleted the load balancer and target group reused from week 3
+- [x] Deleted the alarm and dashboard, keeping the Logs Insights queries as notes
+- [x] Confirmed no orphaned EBS volumes or snapshots remained
 
 ### Supplementary Material
 
 * [Amazon RDS — Getting Started](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.html): reference for creating and connecting to DB instances.
-* [Amazon Lightsail — Overview](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html): reference for service plans and components.
+* [Amazon Lightsail — Overview](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html): reference for plans and included components.
 * [EC2 Auto Scaling — Capacity Limits](https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html): reference for minimum, desired, and maximum capacity.
-* [Amazon CloudWatch — Overview](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html): reference for basic monitoring capabilities.
+* [CloudWatch — Metric Filters](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html): reference for turning a log pattern into a metric.

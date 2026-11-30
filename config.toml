@@ -3,6 +3,9 @@ relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "en"
 
+# Planned weeks of the worklog carry future dates; build them so the plan is visible
+buildFuture = true
+
 # Change the default theme to be use when building the site with Hugo
 theme = "hugo-theme-learn"
 
